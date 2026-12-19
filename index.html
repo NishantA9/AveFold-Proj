@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ee">
+  <title>Nishant Acharekar — Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f3ee;
+      --card: rgba(255, 255, 255, .82);
+      --text: #20251f;
+      --muted: #70786e;
+      --line: #e6e8df;
+      --accent: #536e4e;
+      --accent-soft: #edf2e9;
+      --shadow: 0 28px 80px rgba(38, 47, 34, .12);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #171b18;
+      --card: rgba(33, 40, 35, .9);
+      --text: #f1f3ed;
+      --muted: #a4aea2;
+      --line: #39423a;
+      --accent: #b5d1a9;
+      --accent-soft: #2c382d;
+      --shadow: 0 28px 80px rgba(0, 0, 0, .32);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      color: var(--text);
+      background: radial-gradient(ellipse at 15% 10%, rgba(199, 213, 184, .42), transparent 36%), var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background .25s ease, color .25s ease;
+    }
+    button, a { font: inherit; }
+    .page { width: min(100%, 440px); }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding: 0 3px; }
+    .wordmark { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px;
+      color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+      cursor: pointer; transition: transform .18s ease, border-color .18s ease;
+    }
+    .theme-toggle:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .theme-toggle:focus-visible, .contact:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .theme-icon { font-size: 1rem; line-height: 1; }
+    .card {
+      overflow: hidden; padding: clamp(24px, 7vw, 38px);
+      background: var(--card); border: 1px solid var(--line); border-radius: 28px; box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+    .cover { height: 104px; margin: calc(clamp(24px, 7vw, 38px) * -1) calc(clamp(24px, 7vw, 38px) * -1) 0; background: linear-gradient(125deg, #bdcbb0, #e5d8bd 52%, #d5bda9); position: relative; }
+    .cover::after { content: ""; position: absolute; inset: 0; opacity: .3; background: radial-gradient(circle at 76% 22%, white 0 2px, transparent 3px), radial-gradient(circle at 82% 50%, white 0 1px, transparent 2px); background-size: 34px 34px; }
+    .avatar {
+      position: relative; display: grid; place-items: center; width: 94px; height: 94px; margin-top: -47px;
+      border: 5px solid var(--card); border-radius: 50%; color: #fff; background: #657b5b;
+      font-family: Georgia, serif; font-size: 2rem; letter-spacing: -.08em;
+    }
+    .availability { display: inline-flex; align-items: center; gap: 7px; margin-top: 21px; color: var(--accent); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .availability::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #79a66f; box-shadow: 0 0 0 4px var(--accent-soft); }
+    h1 { margin: 10px 0 5px; font-size: clamp(2rem, 8vw, 2.55rem); line-height: 1.05; letter-spacing: -.055em; }
+    .role { margin: 0; color: var(--muted); font-size: 1rem; }
+    .intro { margin: 22px 0 25px; color: var(--muted); font-size: .94rem; line-height: 1.7; }
+    .section-heading { margin: 0 0 12px; font-size: .75rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; }
+    .skill { padding: 8px 12px; color: var(--accent); background: var(--accent-soft); border-radius: 999px; font-size: .83rem; font-weight: 650; }
+    .divider { height: 1px; margin: 25px 0 18px; background: var(--line); }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .location { color: var(--muted); font-size: .84rem; }
+    .contact { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 42px; padding: 0 15px; color: #fff; background: #536e4e; border: 0; border-radius: 12px; text-decoration: none; font-size: .85rem; font-weight: 700; cursor: pointer; transition: transform .18s ease, background .18s ease; }
+    .contact:hover { transform: translateY(-1px); background: #425c3e; }
+    .contact svg { width: 16px; height: 16px; }
+    .toast { min-height: 21px; margin: 11px 2px 0; color: var(--muted); text-align: right; font-size: .78rem; }
+    @media (max-width: 360px) { .card-footer { align-items: flex-start; flex-direction: column; } .contact { width: 100%; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topbar">
+      <span class="wordmark">Personal profile</span>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="theme-icon" id="themeIcon" aria-hidden="true">☾</span><span id="themeLabel">Dark mode</span>
+      </button>
+    </div>
+
+    <article class="card" aria-labelledby="name">
+      <div class="cover" aria-hidden="true"></div>
+      <div class="avatar" aria-label="Nishant Acharekar initials">NA</div>
+      <div class="availability">Available for opportunities</div>
+      <h1 id="name">Nishant Acharekar</h1>
+      <p class="role">Frontend Developer</p>
+      <p class="intro">I turn thoughtful ideas into clear, accessible digital experiences. I enjoy making the details feel just as good as the big picture.</p>
+
+      <section aria-labelledby="skillsHeading">
+        <h2 class="section-heading" id="skillsHeading">Technical skills</h2>
+        <div class="skills">
+          <span class="skill">HTML &amp; CSS</span>
+          <span class="skill">JavaScript</span>
+          <span class="skill">React</span>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+      <div class="card-footer">
+        <span class="location">⌖ &nbsp;Based in Mumbai, India</span>
+        <button class="contact" id="contactButton" type="button" aria-label="Copy email address">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+          <span>Get in touch</span>
+        </button>
+      </div>
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </article>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+    const themeIcon = document.getElementById('themeIcon');
+    const savedTheme = localStorage.getItem('profile-theme');
+    const initialTheme = savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      const isDark = theme === 'dark';
+      themeLabel.textContent = isDark ? 'Light mode' : 'Dark mode';
+      themeIcon.textContent = isDark ? '☀' : '☾';
+      themeToggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      document.querySelector('meta[name="theme-color"]').content = isDark ? '#171b18' : '#f4f3ee';
+    }
+    setTheme(initialTheme);
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(nextTheme);
+      localStorage.setItem('profile-theme', nextTheme);
+    });
+
+    const contactButton = document.getElementById('contactButton');
+    const toast = document.getElementById('toast');
+    const email = 'acharekarnishant9@gmail.com';
+    contactButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        toast.textContent = `${email} copied to clipboard`;
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  </script>
+</body>
+</html>
